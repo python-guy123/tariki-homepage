@@ -1,0 +1,210 @@
+:root {
+    /* Brand Colors */
+    --color-primary: #2DD4BF;
+    /* Teal */
+    --color-primary-light: #CCFBF1;
+    --color-secondary: #F97316;
+    /* Orange */
+    --color-secondary-light: #FFEDD5;
+
+    /* Functional Colors */
+    --color-bg: #F8FAFC;
+    --color-surface: #ffffff;
+    --color-text-main: #0F172A;
+    /* Slate 900 */
+    --color-text-muted: #64748B;
+    /* Slate 500 */
+    --color-text-light: #94A3B8;
+    --color-border: #E2E8F0;
+
+    /* Accents */
+    --color-accent-purple: #A855F7;
+    --color-accent-blue: #3B82F6;
+
+    /* Typography */
+    --font-main: 'Outfit', sans-serif;
+    --font-accent: 'Kaushan Script', cursive;
+
+    /* UI Tokens */
+    --radius-full: 9999px;
+    --radius-xl: 2rem;
+    /* 32px for cards */
+    --radius-lg: 1rem;
+    --radius-md: 0.75rem;
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --shadow-glow-teal: 0 0 20px rgba(45, 212, 191, 0.4);
+    --shadow-glow-orange: 0 0 20px rgba(249, 115, 22, 0.4);
+
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.7);
+}
+
+/* Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-bg);
+    color: var(--color-text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    /* Subtle mesh/dot pattern request */
+    background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    line-height: 1.1;
+    font-weight: 700;
+    color: var(--color-text-main);
+    letter-spacing: -0.02em;
+}
+
+p {
+    color: var(--color-text-muted);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* Script Accent Text */
+.text-script {
+    font-family: var(--font-accent);
+    font-weight: 400;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent-blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Button Styles */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.875rem 2rem;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: #0f172a;
+    /* Dark text on teal */
+    box-shadow: 0 4px 12px rgba(45, 212, 191, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(45, 212, 191, 0.4);
+    filter: brightness(1.05);
+}
+
+.btn-secondary {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-main);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-text-light);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-premium {
+    background-color: var(--color-secondary);
+    color: white;
+    box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4);
+}
+
+.btn-premium:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(249, 115, 22, 0.5);
+    filter: brightness(1.1);
+}
+
+/* Card Styles */
+.card {
+    background: var(--color-surface);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid transparent;
+    /* Prepare for hover borders if needed */
+    transition: all 0.3s ease;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+}
+
+.section-padding {
+    padding: 6rem 0;
+    position: relative;
+}
+
+/* Utilities */
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Animation Utilities (Basic) */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
